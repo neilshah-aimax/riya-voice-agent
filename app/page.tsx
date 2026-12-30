@@ -160,7 +160,7 @@ export default function Home() {
 
       <footer className="site-foot">
         <p>
-          © Aakash Bank (fictional). Built as a demo of an AI voice agent on Sarvam AI. Customer care 1800-000-1234 (demo number). <a href="/help">Credit card FAQs</a> · <a href="/console">Staff console</a>. *All rates, fees and products on this site are illustrative
+          © Aakash Bank (fictional). A demo of an AI voice agent. Speech and language models by Sarvam AI. Customer care 1800-000-1234 (demo number). <a href="/help">Credit card FAQs</a> · <a href="/console">Staff console</a>. *All rates, fees and products on this site are illustrative
           and do not represent any real bank's offers.
         </p>
       </footer>

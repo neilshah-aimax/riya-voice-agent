@@ -1,8 +1,8 @@
 {
-  "name": "sarvam-credit-card-voice-agent",
+  "name": "riya-voice-agent",
   "version": "1.0.0",
   "private": true,
-  "description": "Real-time voice agent that sells credit cards, built on Sarvam AI (Saaras STT, Sarvam-105B, Bulbul TTS).",
+  "description": "Real-time voice agent that sells credit cards, using Saaras STT, Sarvam-105B and Bulbul TTS.",
   "scripts": {
     "predev": "node scripts/copy-vad-assets.mjs",
     "dev": "next dev",

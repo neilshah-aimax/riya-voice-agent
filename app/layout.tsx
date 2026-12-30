@@ -3,7 +3,7 @@ import "./globals.css";
 import { IncomingCall } from "@/components/IncomingCall";
 
 export const metadata: Metadata = {
-  title: "Credit Card Voice Agent | Built on Sarvam AI",
+  title: "Riya | Credit Card Voice Agent",
   description: "Talk live to an AI voice agent that recommends and sells credit cards, in English or Hindi.",
 };
 

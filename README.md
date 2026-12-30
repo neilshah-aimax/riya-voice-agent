@@ -1,11 +1,11 @@
-# Riya: a credit card sales voice agent, built on Sarvam AI
+# Riya: a credit card sales voice agent for Indian banks
 
-## Start here (for reviewers)
+## Start here
 
 | | |
 |---|---|
 | Talk to Riya (customer side) | https://sarvam-credit-card-voice-agent.vercel.app/talk |
-| Riya Ops (staff side) | https://sarvam-credit-card-voice-agent.vercel.app/console (passcode in the submission email) |
+| Riya Ops (staff side) | https://sarvam-credit-card-voice-agent.vercel.app/console (passcode on request) |
 | Architecture note | https://claude.ai/artifact/GtPpaXb1mKfpUnAMu4BEaV |
 | Scored test suite | Riya Ops → Test suite (66 scripted conversations in 9 categories, run on the live agent; scores and fixes for every round) |
 
@@ -17,7 +17,7 @@
 4. **Watch the supervisor view.** In a second window open Riya Ops → *Live call monitor* and pick your call: every reply's compliance checks, timings and tool calls, turn by turn.
 5. **Follow the customer afterwards.** *CRM database* (funnel, filters, next step, Call now), *Messaging gateway* (every SMS and link, with opens and clicks), *Call records* (transcripts, translatable into 23 languages), *Test suite* (press Run all).
 
-Calls from me (Neil) in the CRM and call records are real manual test calls; my notes on them drove most fixes, and each issue became a case in the test suite.
+Calls from me in the CRM and call records are real manual test calls; my notes on them drove most fixes, and each issue became a case in the test suite.
 
 ## If you notice something: deliberate trade-offs
 
@@ -35,7 +35,7 @@ These are choices, not oversights. Each says what you may see, why, and what pro
 | **Test scores move a few points run to run** (best full rounds 98%). | The grader is a language model (Sarvam-105B) and so is Riya; the same case can pass one run and fail the next. A case that fails because Sarvam's API errored is retried once and marked. Every round, every fix, and every test I corrected is logged on the Test suite page. | A larger suite, several runs per case, and human review of disagreements. |
 | **Riya may reply while you pause mid-address.** | She treats 0.8 s of silence as the end of your turn: right for normal answers, early for someone reading out an address. Say "let me finish" (or trail off) and she answers in three words; anything you already said is saved and never asked again; the form shows each field as it fills, so a mis-heard address is visible. | Sarvam's streaming end-of-turn detection, and the address taken from DigiLocker KYC or typed on the secure page, not dictated. |
 | **On a weak connection her voice can stop mid-reply.** | Each reply is a few short audio clips (so the first starts fast); a clip that stalls is retried once, then skipped, and the text is always on screen. | One streaming voice connection through Sarvam's platform. |
-| **The "call" is a browser page; SMS, payments, KYC and the credit decision are simulated.** | The assignment is the agent, not a telecom or payments integration. Every simulated step is labelled where it happens. | Telephony through Sarvam's platform or SIP; DLT-registered SMS; a payment gateway; DigiLocker or Video KYC; a real bureau pull. |
+| **The "call" is a browser page; SMS, payments, KYC and the credit decision are simulated.** | This project is about the agent, not a telecom or payments integration. Every simulated step is labelled where it happens. | Telephony through Sarvam's platform or SIP; DLT-registered SMS; a payment gateway; DigiLocker or Video KYC; a real bureau pull. |
 | **Callbacks ring only if the customer has an Aakash Bank page open**; the scheduler's background job runs every hour or two. | GitHub's free scheduler is throttled, so the loop also runs every 15 seconds while any customer page is open and on every staff page load. | A real dialer and a per-minute scheduler. |
 | **Identity is checked with a question** (the city you gave last time), not an OTP. | A demo cannot send real OTPs; nothing stored is revealed until you pass. | OTP entered on a secure page, never spoken. |
 | **Staff pages share one passcode.** | Enough to keep the demo's staff views private. | Single sign-on, roles and an audit trail. |
