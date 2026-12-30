@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Talk to Riya (customer side) | https://sarvam-credit-card-voice-agent.vercel.app/talk |
-| Riya Ops (staff side) | https://sarvam-credit-card-voice-agent.vercel.app/console (passcode on request) |
+| Talk to Riya (customer side) | https://riya-voice-agent.vercel.app/talk |
+| Riya Ops (staff side) | https://riya-voice-agent.vercel.app/console (passcode on request) |
 | Architecture note | https://claude.ai/artifact/GtPpaXb1mKfpUnAMu4BEaV |
 | Scored test suite | Riya Ops → Test suite (66 scripted conversations in 9 categories, run on the live agent; scores and fixes for every round) |
 
